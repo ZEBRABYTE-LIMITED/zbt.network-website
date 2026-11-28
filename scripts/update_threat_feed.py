@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import ipaddress
 import json
+import os
 import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -38,6 +39,12 @@ def fetch(url: str, timeout: int = 18, max_bytes: int = 4_500_000):
         "User-Agent": UA,
         "Accept": "application/vnd.github+json" if url.startswith("https://api.github.com/") else "application/json",
     }
+    # GitHub Actions supplies an ephemeral token automatically. Restrict it
+    # strictly to api.github.com, never CISA/SANS/browser output.
+    if url.startswith("https://api.github.com/"):
+        token = os.environ.get("GITHUB_TOKEN", "").strip()
+        if token:
+            headers["Authorization"] = "Bearer " + token
     request = Request(url, headers=headers)
     with urlopen(request, timeout=timeout) as response:
         raw = response.read(max_bytes + 1)

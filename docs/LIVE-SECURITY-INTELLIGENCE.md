@@ -20,6 +20,7 @@ The pre-existing ASCII globe's disclosure wave is illustrative; only the orange 
 - Every snapshot includes its generation time plus per-source status and upstream publication dates.
 - Show stale state when snapshot is older than three hours or fetching fails.
 - If a source fails, keep the last verified records and mark them stale. If no new verified advisory is available, keep the last snapshot rather than publish fabricated records.
+- The GitHub advisory request uses GitHub Actions' built-in temporary token to avoid anonymous API rate limits; it is never sent to the browser or to other feed providers.
 - No API keys, visitor tracking, raw attacking IPs or honeypot credentials appear in the client.
 - The site remains noindex; noindex does not mean the site is access restricted.
 

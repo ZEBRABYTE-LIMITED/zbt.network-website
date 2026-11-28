@@ -27,6 +27,8 @@ jobs:
         with:
           node-version: '22'
       - name: Refresh verified public security feeds
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/update_threat_feed.py
       - name: Install dependencies
         run: npm install --no-audit --no-fund

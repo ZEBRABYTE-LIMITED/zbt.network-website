@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-28T11:44:21Z",
+  "generatedAt": "2026-11-28T11:52:14Z",
   "updateMode": "Scheduled GitHub Pages rebuild (approximately hourly; may be delayed)",
   "disclaimer": "Public advisories are not live attack geolocation. DShield observations are reports from sensors, not confirmed breaches.",
   "sources": {
     "cisa": {
       "status": "ok",
-      "checkedAt": "2026-11-28T11:44:21Z",
+      "checkedAt": "2026-11-28T11:52:14Z",
       "sourceUpdatedAt": "2026-11-27T18:03:12.5733Z",
       "catalogVersion": "2026.11.27",
       "catalogEntries": 1808,
@@ -14,13 +14,13 @@
     },
     "github": {
       "status": "ok",
-      "checkedAt": "2026-11-28T11:44:21Z",
+      "checkedAt": "2026-11-28T11:52:14Z",
       "sourceUpdatedAt": "2026-11-25T22:54:30Z",
       "url": "https://github.com/advisories"
     },
     "sans": {
       "status": "ok",
-      "checkedAt": "2026-11-28T11:44:21Z",
+      "checkedAt": "2026-11-28T11:52:14Z",
       "sourceUpdatedAt": null,
       "url": "https://isc.sans.edu/data/",
       "note": "Recent aggregated sensor reports. Network registration country is not attacker or victim location. May include false positives.",
