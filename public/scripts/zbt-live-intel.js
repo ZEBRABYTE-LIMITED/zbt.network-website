@@ -67,9 +67,9 @@
     const eventTime=e.datePrecision==='day'?dateText(e.publishedAt,true):
       e.datePrecision==='second'?dateText(e.publishedAt):'Public sensor snapshot';
     updated.textContent=eventTime+' · Feed '+dateText(generatedAt)+
-      (stale() || item.sourceStatus !== 'ok' ? ' · Source or snapshot may be stale' : ' · Updated hourly');
+      (stale() || e.sourceStatus !== 'ok' ? ' · Source or snapshot may be stale' : ' · Updated hourly');
     counter.textContent=String(index+1)+' / '+String(items.length);
-    indicator.classList.toggle('is-stale',stale() || item.sourceStatus !== 'ok');
+    indicator.classList.toggle('is-stale',stale() || e.sourceStatus !== 'ok');
     animateCard();
   }
   function select(feed){
