@@ -21,13 +21,14 @@ function mountAsciiGlobe(canvas, options={}) {
     const wave=Wr(elapsed).wave;
     if(wave===noticeWave && cycle===noticeCycle) return;
     const show=!reduced && wave===0;
-    // Hide and re-show only on a new cycle so CSS animation reliably restarts.
+    // The original card appeared only for the first 4.2 seconds; keep it
+    // visible afterwards while replaying the same entrance each new cycle.
     if(show) {
-      notice.hidden=true;
+      notice.classList.remove('is-active');
       void notice.offsetWidth;
-      notice.hidden=false;
+      notice.classList.add('is-active');
     } else {
-      notice.hidden=true;
+      notice.classList.remove('is-active');
     }
     noticeWave=wave;noticeCycle=cycle;
   }
