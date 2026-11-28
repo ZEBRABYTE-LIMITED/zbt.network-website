@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
 
 permissions:
   contents: read
@@ -24,6 +26,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Refresh verified public security feeds
+        run: python3 scripts/update_threat_feed.py
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Build real Astro static site
@@ -41,6 +45,9 @@ jobs:
           done
           grep -q 'id="zbt-ascii-globe"' dist/index.html
           test -s dist/scripts/zbt-ascii-globe.js
+          test -s dist/scripts/zbt-live-intel.js
+          test -s dist/data/live-intel.json
+          python3 -c "import json; d=json.load(open('dist/data/live-intel.json')); assert d['schemaVersion']==1 and len(d['events'])>=1"
           test ! -f dist/scripts/zbt-orbit.js
           test ! -f dist/sitemap.xml
           printf 'www.zbt.network\n' > dist/CNAME

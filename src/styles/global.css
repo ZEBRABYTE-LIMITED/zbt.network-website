@@ -342,3 +342,82 @@ h2 { font-size: clamp(24px, 2.4vw, 30px); line-height: 1.24; font-weight: 700; t
 @media(prefers-reduced-motion: reduce) {
   .intro-disclosure-notice { animation: none; opacity: 1; }
 }
+
+
+/* Live, source-backed public security notices. Preserve the existing hero. */
+.intro-disclosure-notice {
+  max-width: min(310px, calc(100% - 16px));
+  width: 305px;
+  padding: 12px 13px;
+  pointer-events: auto;
+}
+.intro-disclosure-notice.is-active {
+  animation: zbt-disclosure-appear 4.2s .45s both;
+}
+.intro-disclosure-copy { flex: 1; width: 100%; gap: 5px; }
+.intro-disclosure-icon { color: #bd554a; }
+.intro-intel-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #52605a;
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: .042em;
+}
+.intro-intel-status-dot {
+  display: inline-block;
+  width: 5px; height: 5px;
+  border-radius: 50%; background: #31805d;
+}
+.intro-intel-status-dot.is-stale { background: #b58530; }
+.intro-disclosure-label { font-size: 10px; }
+.intro-disclosure-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  max-height: 57px;
+  font-size: 13px;
+  line-height: 1.43;
+  color: #181818;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.intro-disclosure-title:not([hidden]):hover { text-decoration: underline; }
+.intro-disclosure-title:not([hidden]):focus-visible { outline: 2px solid #141414; outline-offset: 3px; }
+.intro-intel-detail { font-size: 9px; line-height: 1.4; color: #4a4a4a; }
+.intro-intel-updated { font-size: 9px; line-height: 1.4; color: #717171; }
+.intro-intel-controls { display: flex; align-items: center; justify-content: flex-start; gap: 5px; padding-top: 3px; }
+.intro-intel-controls button {
+  cursor: pointer;
+  border: 1px solid #e4e4e4;
+  border-radius: 5px;
+  background: #fafafa;
+  color: #161616;
+  width: 25px; height: 23px;
+  line-height: 1;
+  font-size: 17px;
+  text-align: center;
+}
+.intro-intel-controls button:hover { background: #efefef; }
+.intro-intel-controls button:focus-visible { outline: 2px solid #171717; outline-offset: 2px; }
+#zbt-intel-count { margin-left: 5px; font: 10px ui-monospace, monospace; color: #888; }
+.intro-globe-data-note {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 0;
+  width: min(95%, 440px);
+  transform: translateX(-50%);
+  font-size: 9px;
+  line-height: 1.4;
+  text-align: center;
+  color: #777;
+  pointer-events: none;
+}
+@media (max-width: 780px) {
+  .intro-disclosure-notice { width: min(266px, calc(100% - 12px)); padding: 10px 11px; }
+  .intro-globe-data-note { bottom: -13px; font-size: 9px; }
+}

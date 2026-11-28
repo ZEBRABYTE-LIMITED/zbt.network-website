@@ -66,22 +66,31 @@ const partners = [
         </div>
         <div class="intro-logo intro-globe">
           <canvas id="zbt-ascii-globe" role="application" tabindex="0"
-            aria-label="Interactive ASCII Earth. Drag to rotate, or use arrow keys."
+            aria-label="Interactive ASCII Earth visualization. The globe animation is illustrative; any orange markers indicate approximate registered source network countries in public sensor data. Drag or use arrow keys to rotate."
             aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"
             width="960" height="960">
             Interactive ASCII Earth.
           </canvas>
-          <div id="zbt-disclosure-notice" class="intro-disclosure-notice" role="status" aria-live="off">
+          <aside id="zbt-disclosure-notice" class="intro-disclosure-notice" aria-label="Verified public security intelligence">
             <span class="intro-disclosure-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 8.8a6 6 0 0 0-12 0c0 4.2-1.8 4.7-1.8 6.1 0 .6.5 1.1 1.1 1.1h13.4c.6 0 1.1-.5 1.1-1.1 0-1.4-1.8-1.9-1.8-6.1ZM10 19a2.2 2.2 0 0 0 4 0"/>
               </svg>
             </span>
             <span class="intro-disclosure-copy">
-              <span class="intro-disclosure-label">Latest disclosure</span>
-              <span class="intro-disclosure-title">php2shell</span>
+              <span class="intro-intel-status"><span class="intro-intel-status-dot" aria-hidden="true"></span>VERIFIED PUBLIC INTELLIGENCE</span>
+              <span id="zbt-intel-source" class="intro-disclosure-label">Connecting to sources…</span>
+              <a id="zbt-intel-link" class="intro-disclosure-title" target="_blank" rel="noopener noreferrer" hidden>Verified disclosure</a>
+              <span id="zbt-intel-detail" class="intro-intel-detail">CISA · GitHub Advisories · SANS ISC</span>
+              <span id="zbt-intel-updated" class="intro-intel-updated">Checking public feeds</span>
+              <span class="intro-intel-controls">
+                <button id="zbt-intel-prev" type="button" aria-label="Previous verified security event">‹</button>
+                <button id="zbt-intel-next" type="button" aria-label="Next verified security event">›</button>
+                <span id="zbt-intel-count" aria-live="off">—</span>
+              </span>
             </span>
-          </div>
+          </aside>
+          <p class="intro-globe-data-note">Public-source updates hourly. Geographic dots indicate ASN registration countries, not confirmed attack locations.</p>
         </div>
       </section>
 
@@ -138,5 +147,6 @@ const partners = [
       </div>
     </footer>
     <script is:inline src="/scripts/zbt-ascii-globe.js" defer></script>
+    <script is:inline src="/scripts/zbt-live-intel.js" defer></script>
   </body>
 </html>

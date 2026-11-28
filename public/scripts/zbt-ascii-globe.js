@@ -13,24 +13,33 @@ function mountAsciiGlobe(canvas, options={}) {
   let cycle=0, planet=Hh(0), nodes=Zh(planet), elapsed=reduced?Au:0, accumulated=0;
   let lastTime=performance.now(), lastDraw=0, width=0,height=0,dirty=true,frame=0;
   let dragging=null,holdUntil=0,alive=true;
-  const notice=document.getElementById('zbt-disclosure-notice');
-  let noticeWave=-1,noticeCycle=-1;
   const orientation=zn(0),velocity={lon:0,tilt:0};
-  function syncDisclosure() {
-    if(!notice) return;
-    const wave=Wr(elapsed).wave;
-    if(wave===noticeWave && cycle===noticeCycle) return;
-    const show=!reduced && wave===0;
-    // The original card appeared only for the first 4.2 seconds; keep it
-    // visible afterwards while replaying the same entrance each new cycle.
-    if(show) {
-      notice.classList.remove('is-active');
-      void notice.offsetWidth;
-      notice.classList.add('is-active');
-    } else {
-      notice.classList.remove('is-active');
+  let verifiedSources=[];
+  // Receives only verified public DShield observations from zbt-live-intel.js.
+  window.zbtSetObservedNetworkCountries=function(points){
+    verifiedSources=Array.isArray(points)?points.filter(p=>Number.isFinite(p.latitude)&&Number.isFinite(p.longitude)
+      &&p.latitude>=-90&&p.latitude<=90&&p.longitude>=-180&&p.longitude<=180).slice(0,5):[];
+    dirty=true;
+  };
+  function drawVerifiedNetworkSources(now) {
+    if(!verifiedSources.length)return;
+    const radius=Math.min(width,height)*.455;
+    for(let i=0;i<verifiedSources.length;i++){
+      const item=verifiedSources[i];
+      const direction=Bh(item.longitude*Math.PI/180,item.latitude*Math.PI/180);
+      const projected=ic(direction,orientation,width/2,height/2,radius);
+      if(projected.z<=.14)continue;
+      const intensity=reduced?1:(.74+.26*Math.sin(now*.0014+i*1.9));
+      const halo=5+intensity*5;
+      ctx.save();
+      ctx.globalAlpha=.83*mt(.12,.35,projected.z);
+      ctx.strokeStyle='#b65a45';
+      ctx.fillStyle='#b65a45';
+      ctx.lineWidth=1.3;
+      ctx.beginPath();ctx.arc(projected.x,projected.y,halo,0,Math.PI*2);ctx.stroke();
+      ctx.beginPath();ctx.arc(projected.x,projected.y,2.6,0,Math.PI*2);ctx.fill();
+      ctx.restore();
     }
-    noticeWave=wave;noticeCycle=cycle;
   }
   function resize(){
     const rect=canvas.getBoundingClientRect();
@@ -64,9 +73,9 @@ function mountAsciiGlobe(canvas, options={}) {
       if(elapsed>=Au+Gh)restart();
       if(time-lastDraw>=34)dirty=true;
     }
-    syncDisclosure();
     if(dirty&&width&&height){
       gg(ctx,width,height,planet,elapsed,orientation,nodes,theme);
+      drawVerifiedNetworkSources(time);
       dirty=false;lastDraw=time;
     }
     frame=requestAnimationFrame(tick);
