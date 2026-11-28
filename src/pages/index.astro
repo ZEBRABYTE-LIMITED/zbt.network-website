@@ -64,10 +64,13 @@ const partners = [
           </div>
           <a class="website-button" href="https://www.zebrabyte.ro/">OUR WEBSITE</a>
         </div>
-        <div class="intro-logo">
-          <a href="https://www.zebrabyte.ro/" aria-label="ZebraByte website">
-            <img src="/assets/zebrabyte-black.svg" width="500" height="180" alt="ZebraByte logo" decoding="async" fetchpriority="high" />
-          </a>
+        <div class="intro-logo intro-globe">
+          <canvas id="zbt-ascii-globe" role="application" tabindex="0"
+            aria-label="Interactive ASCII Earth. Drag to rotate, or use arrow keys."
+            aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"
+            width="960" height="960">
+            Interactive ASCII Earth.
+          </canvas>
         </div>
       </section>
 
@@ -123,5 +126,6 @@ const partners = [
         </div>
       </div>
     </footer>
+    <script is:inline src="/scripts/zbt-ascii-globe.js" defer></script>
   </body>
 </html>

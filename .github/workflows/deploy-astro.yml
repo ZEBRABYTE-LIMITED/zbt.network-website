@@ -39,7 +39,8 @@ jobs:
           for asset in zebrabyte-black.svg zebrabyte-white.svg favicon.svg vercara.webp cloudflare.webp xcitium.svg telekom-business-partner.webp 20i.svg newfold.svg iubenda-bronze.png logo-seap.webp zb-partner.webp; do
             test -s "dist/assets/$asset"
           done
-          grep -q 'class="intro-logo"' dist/index.html
+          grep -q 'id="zbt-ascii-globe"' dist/index.html
+          test -s dist/scripts/zbt-ascii-globe.js
           test ! -f dist/scripts/zbt-orbit.js
           test ! -f dist/sitemap.xml
           printf 'www.zbt.network\n' > dist/CNAME
