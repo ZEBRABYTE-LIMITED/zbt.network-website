@@ -285,3 +285,56 @@ h2 { font-size: clamp(24px, 2.4vw, 30px); line-height: 1.24; font-weight: 700; t
   }
   .intro-globe canvas { width: 100%; }
 }
+
+
+/* Patch the Planet-style disclosure notice, synchronized with first globe wave.
+   It is a visual callout, NOT a claim that ZebraByte discovered this flaw. */
+.intro-globe { position: relative; overflow-x: clip; overflow-y: visible; }
+.intro-disclosure-notice {
+  position: absolute;
+  z-index: 2;
+  top: 13%;
+  right: 1%;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 278px;
+  max-width: calc(100% - 24px);
+  padding: 16px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  color: #171717;
+  background: #fff;
+  box-shadow: 0 6px 26px rgb(0 0 0 / 5%);
+  pointer-events: none;
+  opacity: 0;
+  animation: zbt-disclosure-appear 4.2s .45s both;
+}
+.intro-disclosure-notice[hidden] { display: none; }
+.intro-disclosure-icon {
+  flex: 0 0 19px;
+  display: grid;
+  place-items: center;
+  color: #b95643;
+  padding-top: 2px;
+}
+.intro-disclosure-icon svg { display: block; }
+.intro-disclosure-copy { display: grid; gap: 6px; min-width: 0; }
+.intro-disclosure-label {
+  color: #686868;
+  font: 10px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .025em;
+}
+.intro-disclosure-title { font-size: 14px; font-weight: 500; line-height: 1.4; letter-spacing: -.01em; }
+@keyframes zbt-disclosure-appear {
+  0% { opacity: 0; transform: translate3d(20px,4px,0) scale(.96); }
+  9% { opacity: 1; transform: translate3d(-3px,0,0) scale(1.01); }
+  16%, 78% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translate3d(0,-6px,0); }
+}
+@media(max-width: 780px) {
+  .intro-disclosure-notice { top: 10%; right: 0; width: 254px; padding: 14px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .intro-disclosure-notice { animation: none; opacity: 1; }
+}

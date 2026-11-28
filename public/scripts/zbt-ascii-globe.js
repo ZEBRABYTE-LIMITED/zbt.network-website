@@ -13,7 +13,24 @@ function mountAsciiGlobe(canvas, options={}) {
   let cycle=0, planet=Hh(0), nodes=Zh(planet), elapsed=reduced?Au:0, accumulated=0;
   let lastTime=performance.now(), lastDraw=0, width=0,height=0,dirty=true,frame=0;
   let dragging=null,holdUntil=0,alive=true;
+  const notice=document.getElementById('zbt-disclosure-notice');
+  let noticeWave=-1,noticeCycle=-1;
   const orientation=zn(0),velocity={lon:0,tilt:0};
+  function syncDisclosure() {
+    if(!notice) return;
+    const wave=Wr(elapsed).wave;
+    if(wave===noticeWave && cycle===noticeCycle) return;
+    const show=!reduced && wave===0;
+    // Hide and re-show only on a new cycle so CSS animation reliably restarts.
+    if(show) {
+      notice.hidden=true;
+      void notice.offsetWidth;
+      notice.hidden=false;
+    } else {
+      notice.hidden=true;
+    }
+    noticeWave=wave;noticeCycle=cycle;
+  }
   function resize(){
     const rect=canvas.getBoundingClientRect();
     width=rect.width;height=rect.height;
@@ -46,6 +63,7 @@ function mountAsciiGlobe(canvas, options={}) {
       if(elapsed>=Au+Gh)restart();
       if(time-lastDraw>=34)dirty=true;
     }
+    syncDisclosure();
     if(dirty&&width&&height){
       gg(ctx,width,height,planet,elapsed,orientation,nodes,theme);
       dirty=false;lastDraw=time;
