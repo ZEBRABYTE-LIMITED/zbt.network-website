@@ -258,3 +258,30 @@ h2 { font-size: clamp(24px, 2.4vw, 30px); line-height: 1.24; font-weight: 700; t
 @media (prefers-reduced-motion: reduce) {
   .intro-globe canvas { cursor: default; }
 }
+
+
+/* Increase the original ASCII globe without touching its renderer or other sections. */
+@media (min-width: 1100px) {
+  .intro {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(calc(100vw - 48px), 1340px);
+    grid-template-columns: minmax(0, 550px) minmax(0, 1fr);
+    column-gap: clamp(24px, 3vw, 36px);
+    padding-left: clamp(12px, calc(45vw - 528px), 90px);
+    padding-right: 12px;
+    min-height: 740px;
+  }
+  .intro-globe canvas { width: min(100%, 700px); }
+}
+@media (min-width: 541px) and (max-width: 900px) {
+  .intro-globe canvas { width: min(100%, 550px); }
+}
+@media (max-width: 540px) {
+  .intro-globe {
+    width: calc(100% + 16px);
+    margin-left: -8px;
+  }
+  .intro-globe canvas { width: 100%; }
+}
